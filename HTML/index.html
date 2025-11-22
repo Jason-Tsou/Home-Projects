@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>MrJia Lab · AI 入口</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #0b1220;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.4);
+      --radius-xl: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #38bdf8 35%, #0ea5e9 55%, #020617 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.55);
+      font-size: 22px;
+    }
+    .brand-text-main { font-weight: 600; letter-spacing: 0.04em; }
+    .brand-text-sub { font-size: 13px; color: var(--text-muted); }
+    nav { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+    .badge {
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.6);
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7));
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.1) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.15) 0, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-title {
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+    .hero-chip-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+    .hero-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+    .hero-chip strong { color: var(--text-main); font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn {
+      appearance: none; border: none; cursor: pointer;
+      border-radius: 999px; padding: 9px 18px;
+      font-size: 14px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: radial-gradient(circle at 10% 0, #e0f2fe 0, #38bdf8 40%, #0ea5e9 75%);
+      color: #0f172a;
+      box-shadow: 0 15px 35px rgba(56, 189, 248, 0.5);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.6);
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+    .btn-ghost:hover { background: rgba(15, 23, 42, 1); transform: translateY(-1px); }
+    .btn span.icon { font-size: 15px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 6px; font-size: 11.5px; color: #9ca3af;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .hero-meta span::before { content: "•"; opacity: 0.7; }
+    .hero-meta span:first-child::before { content: ""; margin-right: 0; }
+
+    .side { display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 14px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.95);
+    }
+    .card h2 { font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .card h2 span.icon { font-size: 16px; }
+    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 8px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+    .pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+    .card-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 18px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">J</div>
+        <div>
+          <div class="brand-text-main">MrJia Lab</div>
+          <div class="brand-text-sub">AI Assistant Playground</div>
+        </div>
+      </div>
+      <nav>
+        <span class="badge">實驗環境 · Private</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-title">
+          你的實驗用 <span>AI 助理入口</span>
+        </div>
+        <p class="hero-desc">
+          這裡是 MrJia Lab 的小宇宙。你可以在這裡測試不同模型、RAG 流程，
+          把它當成自己的 AI 控制台與實驗室入口，未來可以慢慢長成完整的內部系統。
+        </p>
+
+        <div class="hero-chip-row">
+          <div class="hero-chip">
+            <span>🧠</span><strong>多模型</strong><span>本地 + 雲端</span>
+          </div>
+          <div class="hero-chip">
+            <span>📚</span><strong>RAG</strong><span>文件知識庫接入</span>
+          </div>
+          <div class="hero-chip">
+            <span>🧪</span><strong>實驗</strong><span>Prompt / Flow 測試</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <!-- TODO: 之後這裡改成你的 Streamlit/chat URL -->
+          <a class="btn btn-primary" href="/chat" target="_self">
+            <span class="icon">▶</span>
+            進入 AI 助理
+          </a>
+          <a class="btn btn-ghost" href="#" onclick="alert('RAG 管理介面之後再接上 🧪'); return false;">
+            <span class="icon">📚</span>
+            知識庫（規劃中）
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>目前環境：home-server / Ubuntu</span>
+          <span>入口網域：ai.mrjialab.com</span>
+          <span>透過 Cloudflare Tunnel</span>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h2><span class="icon">💬</span> 聊天助理</h2>
+          <p>
+            將來會連到你的 LangChain / Streamlit 聊天介面。
+            可以切換模型、調整 temperature、觀察每一次請求的 latency 與設定。
+          </p>
+          <div class="pill-row">
+            <span class="pill">LangChain</span>
+            <span class="pill">Local LLM</span>
+            <span class="pill">Cloud API</span>
+            <span class="pill">Prompt Catalog</span>
+          </div>
+          <div class="card-footer">
+            <span>預設連結：/chat</span>
+            <span>✔ 已預留入口</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="icon">📁</span> 知識庫與 RAG</h2>
+          <p>
+            未來可以在這裡上傳 PDF、Word，建立向量索引，讓 AI 助理讀你自己的文件。
+            目前先保留位置，等你有時間再慢慢接。
+          </p>
+          <div class="pill-row">
+            <span class="pill">PDF / Docx</span>
+            <span class="pill">向量資料庫</span>
+            <span class="pill">語義搜尋</span>
+          </div>
+          <div class="card-footer">
+            <span>狀態：規劃中</span>
+            <span>🧪 之後接 Streamlit Page</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="icon">🧷</span> 系統備忘</h2>
+          <p>
+            這裡可以放你自己的備忘錄：目前跑在哪台機器、使用哪張 GPU、主要模型清單等。
+            當作未來維運時的快速總覽。
+          </p>
+          <div class="pill-row">
+            <span class="pill">Server: home-server</span>
+            <span class="pill">Ubuntu + cloudflared</span>
+            <span class="pill">域名：mrjialab.com</span>
+          </div>
+          <div class="card-footer">
+            <span>你可以直接改這個 HTML 文字</span>
+            <span>✏ 手動維護就好</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> MrJia Lab · Internal AI Playground</span>
+    <span>Powered by Ubuntu · Cloudflare Tunnel · Your LLM stack</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
